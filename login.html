@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Dulce Tentación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFB6C1; /* Rosa pastel suave y romántico */
+            --secondary-color: #FFE4E1; /* Rosa más claro, como glaseado */
+            --accent-color: #FFDAB9; /* Peach suave para botones y contraste dulce */
+            --text-color: #4a4a4a; /* Gris oscuro sutil para legibilidad */
+            --white: #ffffff; /* Blanco puro para limpieza */
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(to bottom, var(--secondary-color), var(--white)); 
+            color: var(--text-color); 
+            line-height: 1.6; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .login-container {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .login-container h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.5rem; 
+            color: var(--primary-color); 
+            margin-bottom: 1rem;
+        }
+        .login-container p { margin-bottom: 2rem; color: var(--primary-color); }
+        form { 
+            display: flex;
+            flex-direction: column;
+        }
+        input { 
+            padding: 1rem; 
+            margin: 1rem 0; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box; /* Asegura que padding se incluya en el ancho */
+            width: 100%;
+        }
+        input:focus { 
+            outline: none; 
+            border-color: var(--primary-color); 
+        }
+        .password-container {
+            position: relative;
+            margin: 1rem 0;
+        }
+        .password-container input {
+            padding-right: 3.5rem; /* Más espacio para el ícono, alineado dentro del rectángulo */
+        }
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            z-index: 1; /* Asegura que esté encima del input */
+        }
+        .toggle-password:hover {
+            color: var(--accent-color);
+        }
+        button { 
+            background: var(--primary-color); 
+            color: var(--white); 
+            padding: 1rem; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: background 0.3s ease, transform 0.3s ease;
+            margin-top: 1rem;
+        }
+        button:hover { 
+            background: var(--accent-color); 
+            transform: scale(1.02);
+        }
+        .back-link { 
+            margin-top: 1rem; 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            font-weight: 600;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1><i class="fas fa-user-lock"></i> Iniciar Sesión</h1>
+        <p>¡Endulza tu experiencia! Inicia sesión para hacer pedidos mágicos.</p>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Usuario (ej. mariana)" required>
+            <div class="password-container">
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <i class="fas fa-eye toggle-password" id="togglePassword" title="Mostrar contraseña"></i>
+            </div>
+            <button type="submit">Entrar al Mundo Dulce</button>
+        </form>
+        <a href="index.html" class="back-link">← Volver al Catálogo</a>
+        <p style="font-size: 0.8rem; margin-top: 1rem; color: #888;">Demo: Usuario: cliente | Contraseña: dulce123</p>
+    </div>
+
+    <script>
+        // Toggle para mostrar/ocultar contraseña
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('togglePassword');
+
+        toggleIcon.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            // Cambiar ícono: ojo abierto/cerrado
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+            this.title = type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña';
+        });
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim(); // Trim para eliminar espacios
+            const password = document.getElementById('password').value.trim(); // Trim para eliminar espacios
+            // Demo simple: credenciales fijas (en producción, usa backend real)
+            if (username === 'cliente' && password === 'dulce123') {
+                localStorage.setItem('loggedIn', 'true');
+                alert('¡Bienvenida/o! Sesión iniciada. ¡Ahora a pedir delicias! 🍰');
+                window.location.href = 'index.html#contacto';
+            } else {
+                alert('¡Ups! Usuario o contraseña incorrectos. Prueba: cliente / dulce123');
+            }
+        });
+    </script>
+</body>
+</html>

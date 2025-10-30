@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Tentación - Pastelería Artesanal Cerca de Mí en CDMX</title>
+    <meta name="description" content="Descubre pasteles personalizados, cupcakes y dulces artesanales hechos con amor en Dulce Tentación. Pedidos rápidos, delivery local y opciones veganas/gluten-free. ¡Prueba nuestra pastelería cerca de ti!">
+    <meta name="keywords" content="pastelería, pasteles, dulces, tortas, cupcakes, pastelería cerca de mí, pastelería cerca de mi, pasteles personalizados, pastelería artesanal, delivery pasteles, pedidos de pasteles">
+    <!-- SEO: Palabras clave principales integradas en meta tags -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFB6C1; /* Rosa pastel suave y romántico */
+            --secondary-color: #FFE4E1; /* Rosa más claro, como glaseado */
+            --accent-color: #FFDAB9; /* Peach suave para botones y contraste dulce */
+            --text-color: #4a4a4a; /* Gris oscuro sutil para legibilidad */
+            --white: #ffffff; /* Blanco puro para limpieza */
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--white); 
+            color: var(--text-color); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        header { 
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); 
+            padding: 1rem; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+        }
+        header h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin: 0; color: var(--white); }
+        header p { font-size: 1.1rem; color: var(--white); opacity: 0.9; }
+        nav { 
+            background: var(--primary-color); 
+            padding: 0.5rem; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        nav ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+        nav li { margin: 0 1rem; }
+        nav a { 
+            color: var(--white); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s ease, transform 0.3s ease; 
+        }
+        nav a:hover { color: var(--accent-color); transform: translateY(-2px); }
+        #login-status { margin-left: auto; font-weight: 600; }
+        #login-status a { color: var(--accent-color); }
+        
+        /* Hero Section con Video de Fondo y Animación */
+        .hero { 
+            position: relative; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: var(--white); 
+            overflow: hidden;
+        }
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 182, 193, 0.5), rgba(255, 182, 193, 0.3)); /* Overlay rosa pastel para suavizar */
+            z-index: 1;
+        }
+        .hero-content { 
+            position: relative; 
+            z-index: 2; 
+            animation: fadeInUp 1.5s ease-out; 
+            max-width: 800px; 
+            padding: 0 2rem;
+        }
+        .hero h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 4rem; 
+            margin: 0 0 1rem; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px var(--secondary-color); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px var(--primary-color); }
+        }
+        .hero p { 
+            font-size: 1.5rem; 
+            margin: 0 0 2rem; 
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+        .hero button { 
+            background: var(--accent-color); 
+            color: var(--text-color); 
+            padding: 1rem 2rem; 
+            border: none; 
+            border-radius: 50px; 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+        .hero button:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 5px 15px rgba(255, 218, 185, 0.4); 
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Transiciones suaves al cambiar secciones */
+        section { 
+            padding: 4rem 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .productos-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+        }
+        .producto { 
+            background: var(--white); 
+            border-radius: 15px; 
+            padding: 1.5rem; 
+            text-align: center; 
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.1); 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 0.6s ease forwards;
+        }
+        .producto:nth-child(1) { animation-delay: 0.1s; }
+        .producto:nth-child(2) { animation-delay: 0.2s; }
+        .producto:nth-child(3) { animation-delay: 0.3s; }
+        .producto:nth-child(4) { animation-delay: 0.4s; }
+        @keyframes slideInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .producto:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.2); 
+        }
+        .producto img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+            transition: transform 0.3s ease; 
+        }
+        .producto:hover img { transform: scale(1.1); }
+        .producto h3 { font-family: 'Dancing Script', cursive; font-size: 1.8rem; margin: 1rem 0; color: var(--primary-color); }
+        form { 
+            background: var(--white); 
+            padding: 2rem; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.1); 
+        }
+        input, textarea, select { 
+            width: 100%; 
+            padding: 1rem; 
+            margin: 1rem 0; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            transition: border-color 0.3s ease; 
+            font-family: inherit;
+        }
+        input:focus, textarea:focus, select:focus { 
+            outline: none; 
+            border-color: var(--primary-color); 
+        }
+        button { 
+            background: var(--primary-color); 
+            color: var(--white); 
+            padding: 1rem; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: 600; 
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        button:hover { 
+            background: var(--accent-color); 
+            transform: scale(1.02);
+        }
+        button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        .cta { 
+            text-align: center; 
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color)); 
+            padding: 3rem; 
+            border-radius: 20px; 
+            margin: 2rem 0; 
+            color: var(--text-color); 
+            animation: pulse 3s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 182, 193, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 182, 193, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 182, 193, 0); }
+        }
+        .user-consent { 
+            margin: 1rem 0; 
+            font-size: 0.9rem; 
+        }
+        .user-consent input[type="checkbox"] { margin-right: 0.5rem; transform: scale(1.2); }
+        footer { 
+            background: var(--primary-color); 
+            color: var(--white); 
+            text-align: center; 
+            padding: 2rem; 
+        }
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        @media (max-width: 768px) { 
+            .hero h1 { font-size: 2.5rem; } 
+            nav ul { flex-direction: column; } 
+            section { padding: 2rem 1rem; }
+        }
+
+        /* Estilos para Blog Expandible */
+        .blog-article {
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .blog-article:hover {
+            background: var(--secondary-color);
+        }
+        .blog-full {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .blog-article.expanded .blog-full {
+            max-height: 200px; /* Ajusta según contenido */
+        }
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .read-more:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header con Logo y Título -->
+    <header>
+        <h2><i class="fas fa-birthday-cake"></i> Dulce Tentación</h2>
+        <p>Pastelería Artesanal | Pasteles Personalizados y Dulces Hechos con Amor</p>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#acerca">Acerca de Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#legales">Políticas Legales</a></li>
+            <li id="login-status"><a href="login.html" id="login-link">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sección Inicio: Hero con Video de Pasteles Bonito y Movimiento -->
+    <section id="inicio" class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-delicious-pastries-on-a-plate-39618-large.mp4" type="video/mp4"> <!-- Video gratuito de pasteles bonito; reemplaza con tu propio video si quieres -->
+            Tu navegador no soporta video.
+        </video>
+        <div class="hero-content">
+            <h1>Bienvenido a Dulce Tentación</h1>
+            <p>Descubre la magia de los dulces artesanales. ¡Pasteles que deleitan el paladar y el corazón con cada bocado irresistible!</p>
+            <a href="#contacto"><button>¡Pide Ahora y Sorpréndete!</button></a>
+        </div>
+    </section>
+
+    <section id="cta-section">
+        <div class="cta">
+            <h2>¿Buscas Pastelería Cerca de Mí en CDMX?</h2>
+            <p>Somos tu opción local para tortas, cupcakes y más. Ingredientes naturales, procesos artesanales y dedicación en cada detalle. ¡Siente el amor en cada receta!</p>
+            <a href="#productos"><button>Explora el Catálogo Mágico</button></a>
+        </div>
+    </section>
+
+    <!-- Sección Productos: Grid con Hover Animado -->
+    <section id="productos">
+        <h2 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 2rem;">Nuestro Catálogo Encantador</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Explora pasteles (básicos con alto volumen), dulces (amplios para postres variados), tortas (ideales para fiestas), cupcakes (super visuales y trendy). Todo con ingredientes naturales, veganos/gluten-free disponibles.</p>
+        <div class="productos-grid">
+            <div class="producto">
+                <img src="https://dulcerojo.com.mx/wp-content/uploads/2022/07/9.jpg" alt="Pastel Clásico Artesanal">
+                <h3>Pastel Clásico</h3>
+                <p>Base de vainilla con crema batida natural. Precio aprox: $500 MXN. ¡Ideal para cualquier ocasión dulce!</p>
+                <button onclick="pedirProducto('Pastel Clásico')" id="btn-pastel-clasico">¡Personalízalo!</button>
+            </div>
+            <div class="producto">
+                <img src="https://i.pinimg.com/474x/cd/57/f5/cd57f518f6dcc1a7e5a82f8b57d99824.jpg" alt="Torta de Cumpleaños Personalizada">
+                <h3>Torta de Cumpleaños</h3>
+                <p>Personalizada con temática soñada. Desde $800 MXN. Celebra con arte comestible.</p>
+                <button onclick="pedirProducto('Torta de Cumpleaños')" id="btn-torta">¡Hazla Única!</button>
+            </div>
+            <div class="producto">
+                <img src="https://cookingwithruth.com/wp-content/uploads/2025/02/Image_3-71.png" alt="Cupcakes Veganos">
+                <h3>Cupcakes Veganos</h3>
+                <p>Chocolate o fresa, sin gluten. Pack de 12 por $300 MXN. ¡Trendy y éticos!</p>
+                <button onclick="pedirProducto('Cupcakes Veganos')" id="btn-cupcakes">¡Prueba Ahora!</button>
+            </div>
+            <div class="producto">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.S_7JAChHvbGc9Q1z1YYE0AHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dulces Artesanales">
+                <h3>Dulces Artesanales</h3>
+                <p>Galletas y tartas decoradas a mano. Desde $150 MXN. Puro amor en cada pieza.</p>
+                <button onclick="pedirProducto('Dulces Artesanales')" id="btn-dulces">¡Regala Alegría!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Acerca de Nosotros: Con Fondo Suave -->
+    <section id="acerca" style="background: linear-gradient(to bottom, var(--secondary-color), var(--white)); border-radius: 20px; margin: 2rem auto; max-width: 800px; text-align: center;">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary-color);">Acerca de Nosotros</h2>
+        <p>En Dulce Tentación, tejemos historias de amor en cada dulce. Una pastelería familiar que humaniza la marca con toques personales. Ahorramos tu tiempo con compras online, pero siempre locales y accesibles. ¡Visítanos en evenings para inspirarte!</p>
+    </section>
+
+    <!-- Sección Servicios: Lista con Iconos -->
+    <section id="servicios">
+        <h2 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary-color);">Nuestros Servicios Deliciosos</h2>
+        <ul style="list-style: none; padding: 0; max-width: 800px; margin: 0 auto;">
+            <li style="margin: 1.5rem 0; padding: 1rem; background: var(--white); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; align-items: center;"><i class="fas fa-magic" style="font-size: 2rem; color: var(--primary-color); margin-right: 1rem;"></i><strong>Personalizados:</strong> Diseña vía formulario rápido para WhatsApp. Opciones en minutos para 15 personas.</li>
+            <li style="margin: 1.5rem 0; padding: 1rem; background: var(--white); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; align-items: center;"><i class="fas fa-truck" style="font-size: 2rem; color: var(--primary-color); margin-right: 1rem;"></i><strong>Delivery:</strong> CDMX, mínimo $300 MXN. L-S 9am-8pm, legos >2h +$50. Recoge gratis.</li>
+            <li style="margin: 1.5rem 0; padding: 1rem; background: var(--white); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; align-items: center;"><i class="fas fa-utensils" style="font-size: 2rem; color: var(--primary-color); margin-right: 1rem;"></i><strong>Catering:</strong> Para eventos, con veganos/gluten-free. ¡Sorprende con postres inolvidables!</li>
+            <li style="margin: 1.5rem 0; padding: 1rem; background: var(--white); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; align-items: center;"><i class="fas fa-clock" style="font-size: 2rem; color: var(--primary-color); margin-right: 1rem;"></i><strong>Rápidos:</strong> Confirma en 24h. ¡10% off en primer pedido web!</li>
+        </ul>
+        <div class="cta">
+            <p>¡Convierte tu curiosidad en delicia! Solicita y recibe magia.</p>
+            <a href="#contacto"><button onclick="checkLoginForOrder()">¡Presupuesto Gratis!</button></a>
+        </div>
+    </section>
+
+    <!-- Sección Blog: Con Animaciones y Expandible -->
+    <section id="blog" style="background: var(--white);">
+        <h2 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary-color);">Blog: Inspiración Dulce</h2>
+        <p style="text-align: center; margin-bottom: 3rem;">Recetas SEO-optimizadas como "Recetas dulces" y tips para eventos. ¡Mantente dulce!</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <article class="producto blog-article" style="animation-delay: 0.1s;" onclick="toggleBlog(this)">
+                <h3>Cupcakes Veganos en Casa</h3>
+                <p>Receta fácil con naturales. 30 min, $500-2000 MXN por evento. ¡Prueba!</p>
+                <a href="#" class="read-more" onclick="event.preventDefault(); toggleBlog(this.parentElement.parentElement); return false;">Leer Más <i class="fas fa-arrow-right"></i></a>
+                <div class="blog-full">
+                    <p>¡Descubre cómo hacer cupcakes veganos perfectos! Ingredientes: harina, leche vegetal, cacao natural. Mezcla, hornea 20 min y decora con frutas frescas. Ideal para eventos eco-friendly. Comparte tu versión en comentarios. ¡Comparte el amor dulce!</p>
+                </div>
+            </article>
+            <article class="producto blog-article" style="animation-delay: 0.2s;" onclick="toggleBlog(this)">
+                <h3>Ideas para Pasteles Mágicos</h3>
+                <p>Personalizados sin complicaciones. Bonitos regalos o sorpresas. ¡Artesanal!</p>
+                <a href="#" class="read-more" onclick="event.preventDefault(); toggleBlog(this.parentElement.parentElement); return false;">Leer Más <i class="fas fa-arrow-right"></i></a>
+                <div class="blog-full">
+                    <p>Transforma un pastel simple en mágico: usa toppers personalizados, colores naturales y mensajes ocultos. Para cumpleaños, agrega sprinkles comestibles. Evita errores comunes como sobrecargar con glaseado. ¡Tu próximo evento será inolvidable!</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sección Contacto: Formulario Mejorado con Animación al Submit y Check de Login -->
+    <section id="contacto">
+        <h2 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary-color);">¡Contáctanos y Endulza Tu Día!</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Formulario rápido. Respuesta en WhatsApp/email. Tel: 55-1234-5678 | contacto@dulcetentacion.com</p>
+        <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" style="max-width: 600px; margin: 0 auto;">
+            <input type="text" name="nombre" placeholder="Tu Nombre Encantador" required>
+            <input type="email" name="email" placeholder="Email para Respuestas Dulces" required>
+            <select name="producto" required>
+                <option value="">Elige Tu Delicia</option>
+                <option value="pastel-clasico">Pastel Clásico</option>
+                <option value="torta-cumple">Torta de Cumpleaños</option>
+                <option value="cupcakes">Cupcakes</option>
+                <option value="dulces">Dulces Artesanales</option>
+            </select>
+            <textarea name="mensaje" placeholder="Detalles: Sabor, Fecha, Cantidad... ¡Sé Creativo!" rows="5" required></textarea>
+            <input type="tel" name="telefono" placeholder="Teléfono WhatsApp (Opcional)">
+            
+            <div class="user-consent">
+                <label><input type="checkbox" name="consent" value="si" required> Acepto el tratamiento de datos para consultas y pedidos (<a href="#legales">Aviso de Privacidad</a>).</label>
+            </div>
+            <div class="user-consent">
+                <label><input type="checkbox" name="no-transfer"> No a transferencias de datos.</label>
+            </div>
+            <div class="user-consent">
+                <label><input type="checkbox" name="no-use"> No uso de mis datos (nombre, email, mensaje).</label>
+            </div>
+            
+            <button type="submit" id="submit-btn">¡Enviar y Chatear en WhatsApp!</button>
+        </form>
+        <p id="login-msg" style="text-align: center; color: var(--primary-color); display: none;">Para enviar pedidos, <a href="login.html">inicia sesión</a> primero.</p>
+    </section>
+
+   <!-- Sección Políticas Legales: Compacta pero Completa --> 
+<section id="legales" style="background: #f9f9f9; padding: 3rem 2rem;">
+    <h2 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary-color);">
+        Políticas Legales (Con Amor)
+    </h2>
+    
+    <details style="margin-bottom: 1rem;">
+        <summary style="cursor: pointer; font-weight: 600; color: var(--primary-color);">
+            Aviso de Privacidad Simplificado
+        </summary>
+        <p><strong>1. Responsable:</strong> Dulce Tentación cuida tus datos conforme a la LFPDPPP.</p>
+        <p><strong>2. Finalidades:</strong> Responder consultas, confirmar pedidos. Esencial, sin consentimiento adicional.</p>
+        <p><strong>3. Transferencias:</strong> Solo si la ley lo exige (arts. 37/70).</p>
+        <p><strong>4. Negativa:</strong> Marca las casillas correspondientes arriba para "no".</p>
+        <p><strong>5. Contacto:</strong> contacto@dulcetentacion.com | 55-1234-5678.</p>
+        <p><strong>6. Integral:</strong> Disponible en /aviso-privacidad. Actualización: 16/10/2025.</p>
+    </details>
+
+    <details open style="margin-bottom: 1rem;">
+        <summary style="cursor: pointer; font-weight: 600; color: var(--primary-color);">
+            Términos y Condiciones (Versión Completa – 29/10/2025)
+        </summary>
+        <div style="max-height: 500px; overflow-y: auto; padding-right: 1rem; text-align: justify;">
+            <p><strong>1. Aceptación General:</strong> Al navegar, acceder o utilizar este sitio web (<a href="https://www.dulcetentacion.com">www.dulcetentacion.com</a>), aceptas estos Términos y Condiciones en su totalidad, así como todas las políticas vinculadas, incluyendo el Aviso de Privacidad. Si no estás de acuerdo con cualquiera de estas disposiciones, por favor no uses el sitio ni sus servicios. Estos términos se aplican a todo el sistema digital de Dulce Tentación, incluyendo el sitio web, formularios de pedidos, sistema de login, blog, servicios de delivery, interacciones vía WhatsApp y cualquier otra herramienta proporcionada. La frescura, calidad y seguridad de nuestros productos son nuestra prioridad absoluta; nos reservamos el derecho de rechazar, cancelar o modificar pedidos que comprometan estos estándares. Estos términos pueden actualizarse periódicamente; recomendamos revisar esta sección al menos una vez al mes.</p>
+
+            <p><strong>2. Uso del Sitio Web y Contenido:</strong> El sitio está destinado a mayores de 18 años o menores con supervisión. Está prohibido copiar, reproducir o usar comercialmente cualquier contenido sin permiso. También se prohíbe usar el sitio para fines ilegales, sobrecargarlo con spam o ataques, extraer datos automatizados o publicar contenido falso. No garantizamos disponibilidad continua del sitio; interrupciones por mantenimiento o fuerza mayor no generan responsabilidad.</p>
+
+            <p><strong>3. Registro de Cuentas:</strong> Crear una cuenta permite seguimiento de pedidos, historial, descuentos, etc. Debes proporcionar información verídica y mantener tu contraseña segura. Notifica cualquier uso no autorizado. Podemos suspender cuentas por abuso o inactividad (más de 12 meses). Aceptas recibir comunicaciones electrónicas, cancelables en cualquier momento. Cuentas no son transferibles. Usamos HTTPS y bcrypt para protección de datos.</p>
+
+            <p><strong>4. Procesamiento de Pedidos:</strong> Se procesan vía formulario, WhatsApp o email. Precios en MXN con IVA incluido. Pedido mínimo $300 MXN para delivery. Confirmamos en máximo 24h hábiles. Personalizaciones deben detallarse; cambios posteriores pueden implicar costos. Promociones no acumulables. Pedidos grandes requieren depósito del 50%. Variaciones de color o textura no constituyen defecto.</p>
+
+            <p><strong>5. Pagos y Facturación:</strong> Pago anticipado requerido. Aceptamos SPEI, tarjeta (Stripe o Conekta), o efectivo en tienda. Enviamos comprobante digital. Para CFDI, incluye tus datos fiscales. Factura emitida en 5 días hábiles post-entrega. Reembolsos por errores se procesan en 3–5 días hábiles. No responsables de cargos bancarios o fluctuaciones de tipo de cambio.</p>
+
+            <p><strong>6. Envíos y Entregas:</strong> Delivery solo CDMX en zonas seleccionadas. Lunes a sábado 9–20h. Costo base $50 MXN, más $50 por distancias >2h. Recogida en tienda gratuita con cita previa. Revisa el pedido al recibirlo; reporta discrepancias en 1h. No responsables por retrasos por fuerza mayor. Entregas urgentes (mismo día) con 15% extra.</p>
+
+            <p><strong>7. Cancelaciones y Reembolsos:</strong> Cancelaciones gratis dentro de 24h tras confirmación. Después, reembolsos parciales según avance (hasta 50% de deducción). Reembolsos en 5–7 días hábiles. No devoluciones por preferencias personales salvo error nuestro comprobado. En caso de alergias o contaminación, reembolsamos 100% y gastos médicos razonables.</p>
+
+            <p><strong>8. Responsabilidad por Alergias:</strong> Debes indicar todas las alergias en el formulario. No garantizamos 100% libre de trazas. No responsables por reacciones salvo negligencia grave. Cumplimos normas NOM-251 y COFEPRIS. En caso de recall, notificamos por email y WhatsApp.</p>
+
+            <p><strong>9. Propiedad Intelectual y Reseñas:</strong> Todo el contenido del sitio es propiedad exclusiva de Dulce Tentación ©2025. Reseñas o fotos enviadas por usuarios pueden usarse con fines promocionales, con anonimato o consentimiento. Reservamos derecho a eliminar contenido ofensivo o ilegal.</p>
+
+            <p><strong>10. Limitación de Responsabilidad:</strong> Servicios “tal cual” y “según disponibilidad”. Responsabilidad máxima limitada al valor del pedido. No cubrimos daños indirectos o lucro cesante. Disputas se resuelven primero por mediación gratuita; después, ante PROFECO si aplica.</p>
+
+            <p><strong>11. Comunicaciones Electrónicas:</strong> Confirmaciones y promociones se envían por email o WhatsApp. Estas sustituyen comunicaciones físicas. Conservamos logs 2 años. Puedes optar por no recibir marketing cuando desees.</p>
+
+            <p><strong>12. Cookies y Analítica:</strong> Usamos cookies esenciales, analíticas (Google Analytics) y de marketing. No vendemos datos. Cumplimos con LGPD y ePrivacy Directive para usuarios UE.</p>
+
+            <p><strong>13. Fuerza Mayor:</strong> No responsables por incumplimientos causados por eventos fuera de control (desastres, pandemias, ciberataques, etc.).</p>
+
+            <p><strong>14. Ley Aplicable y Jurisdicción:</strong> Rigen leyes mexicanas (LFPC, LFPDPPP, Código Civil). Disputas ante tribunales CDMX. Derechos PROFECO aplicables. Actualización: 29/10/2025. Versión completa disponible en /terminos-completos.pdf.</p>
+        </div>
+    </details>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Dulce Tentación | <i class="fas fa-heart" style="color: #ff69b4;"></i> Hecho con Amor en CDMX</p>
+        <p><a href="https://wa.me/5215512345678">WhatsApp</a> | <a href="mailto:contacto@dulcetentacion.com">Email</a> | Apuntando a 150 visitas y 5 clientes wow</p>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/5215512345678?text=¡Hola!%20Vi%20tu%20sitio%20y%20quiero%20un%20pastel%20mágico%20😍" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Función para verificar login
+        function isLoggedIn() {
+            return localStorage.getItem('loggedIn') === 'true';
+        }
+
+        // Actualizar UI de login
+        function updateLoginUI() {
+            const loginLink = document.getElementById('login-link');
+            const loginStatus = document.getElementById('login-status');
+            if (isLoggedIn()) {
+                loginLink.textContent = 'Cerrar Sesión';
+                loginLink.href = '#';
+                loginLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('loggedIn');
+                    updateLoginUI();
+                    alert('Sesión cerrada. ¡Vuelve pronto! 🍰');
+                };
+                // Habilitar botones de pedido
+                document.querySelectorAll('button[id^="btn-"]').forEach(btn => btn.disabled = false);
+                document.getElementById('submit-btn').disabled = false;
+                document.getElementById('login-msg').style.display = 'none';
+            } else {
+                loginLink.textContent = 'Iniciar Sesión';
+                loginLink.href = 'login.html';
+                // Deshabilitar botones de pedido
+                document.querySelectorAll('button[id^="btn-"]').forEach(btn => btn.disabled = true);
+                document.getElementById('submit-btn').disabled = true;
+                document.getElementById('login-msg').style.display = 'block';
+            }
+        }
+
+        // Función para redirigir a login si no está logueado
+        function checkLoginForOrder() {
+            if (!isLoggedIn()) {
+                alert('¡Para hacer un pedido, inicia sesión primero! 🌸');
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        function pedirProducto(producto) {
+            if (!checkLoginForOrder()) return;
+            // Animación al pedir: fade suave al form
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            const form = document.getElementById('contactForm');
+            form.style.transition = 'transform 0.5s ease';
+            form.style.transform = 'scale(1.05)';
+            setTimeout(() => { form.style.transform = 'scale(1)'; }, 300);
+            alert(`¡${producto} seleccionado! Redirigiendo al formulario para magia personalizada.`);
+            // Prellenar el select si es posible
+            const select = form.querySelector('select[name="producto"]');
+            select.value = producto.toLowerCase().replace(/\s+/g, '-');
+        }
+        // Validación Form con animación
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            if (!isLoggedIn()) {
+                e.preventDefault();
+                alert('¡Debes iniciar sesión para enviar el pedido! 🍰');
+                window.location.href = 'login.html';
+                return;
+            }
+            if (!this.querySelector('input[name="consent"]').checked) {
+                e.preventDefault();
+                this.style.animation = 'shake 0.5s ease';
+                setTimeout(() => { this.style.animation = ''; }, 500);
+                alert('¡Acepta los datos para endulzar tu pedido! 🍰');
+            } else {
+                // Animación de éxito al submit
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => { this.style.transform = 'scale(1)'; }, 200);
+            }
+        });
+        // Intersection Observer para Animaciones en Scroll (movimiento al cambiar secciones)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('section').forEach(el => observer.observe(el));
+        // Animación shake para errores
+        const style = document.createElement('style');
+        style.textContent = `@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }`;
+        document.head.appendChild(style);
+
+        // Función para expandir/contraer artículos del blog
+        function toggleBlog(article) {
+            article.classList.toggle('expanded');
+            const link = article.querySelector('.read-more');
+            if (article.classList.contains('expanded')) {
+                link.innerHTML = 'Leer Menos <i class="fas fa-arrow-up"></i>';
+            } else {
+                link.innerHTML = 'Leer Más <i class="fas fa-arrow-right"></i>';
+            }
+        }
+
+        // Inicializar UI al cargar
+        updateLoginUI();
+    </script>
+
+</body>
+</html>
